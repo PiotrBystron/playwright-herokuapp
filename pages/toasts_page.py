@@ -19,11 +19,16 @@ class ToastsPage:
 
         self.toast_count = page.locator("#toast-count")
 
+        self.duration_link = page.get_by_role("link", name="/toasts?duration=1000")
+
     def open(self):
         self.page.goto(self.URL)
 
     def set_duration(self, duration: int):
         self.duration_input.fill(str(duration))
+
+    def click_duration_link(self):
+        self.duration_link.click()
 
     def click_success_toast_button(self):
         self.success_toast_button.click()
@@ -40,8 +45,8 @@ class ToastsPage:
     def toast_should_be_visible(self):
         expect(self.toasts.last).to_be_visible()
 
-    def toast_should_disappear(self):
-        expect(self.toasts).to_have_count(0)
+    def wait_for_toast_to_disappear(self, timeout: int):
+        expect(self.toasts).to_have_count(0, timeout=timeout)
 
     def click_close_toast_button(self):
         self.toast_close_buttons.last.click()
